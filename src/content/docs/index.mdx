@@ -1,0 +1,19 @@
+---
+title: Dual Human + AI-Agent Knowledge Base
+description: Zero-vector-DB knowledge base served as Astro Starlight + Pagefind for humans and L0/L1/L2 static Markdown for AI agents.
+template: splash
+hero:
+  tagline: One Markdown source of truth. Sharded WASM search for humans; progressive L0/L1/L2 + multi-facet Markdown for AI agents.
+  actions:
+    - text: Browse Architecture
+      link: /dual-kb-demo/architecture/zero-db-rag/
+      icon: right-arrow
+    - text: View AI Agent L0 (llms.txt)
+      link: /dual-kb-demo/llms.txt
+      variant: minimal
+---
+
+## Two Consumers, Zero Vector Database
+
+- **Human Readers:** Use the search bar above (powered by **Pagefind** sharded WASM) and filter by **Tag** or **Audience** checkboxes.
+- **AI Agents (Gemini, Claude, CLI):** Start at [`/dual-kb-demo/llms.txt`](/dual-kb-demo/llms.txt) (L0), drill into [`overview.md`](/dual-kb-demo/architecture/overview.md) (L1) or facet indexes (`/by-topic/`, `/by-audience/`), and fetch raw `.md` files (L2).
