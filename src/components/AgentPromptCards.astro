@@ -1,0 +1,232 @@
+---
+const geminiPrompt = `Create a reusable Skill named "dual-kb-demo" for querying the Dual KB Demo knowledge base.
+
+Workflow:
+1. Always fetch L0 first: https://ramzpat.github.io/dual-kb-demo/llms.txt
+2. Identify the relevant domain L1 overview (<domain>/overview.md) or facet index (/by-topic/<tag>.md or /by-audience/<role>.md) and fetch it.
+3. Fetch only the matching L2 raw Markdown (.md) document(s).
+4. Answer strictly using the fetched L2 content and include clickable source links to the exact .md and HTML docs.
+
+Confirm once the "dual-kb-demo" Skill is ready, then ask what I want to look up.`;
+
+const claudePrompt = `Create a downloadable SKILL.md package (.zip) for a reusable skill named "dual-kb-demo" (and keep it active in this chat).
+
+Skill instructions:
+1. Always fetch L0 first: https://ramzpat.github.io/dual-kb-demo/llms.txt
+2. Drill into the matching L1 overview (<domain>/overview.md) or facet index (/by-topic/<tag>.md, /by-audience/<role>.md).
+3. Fetch only the relevant L2 raw .md doc(s).
+4. Answer strictly from L2 content with clickable source links.
+
+Output the downloadable SKILL.md zip now.`;
+
+const encodedClaude = encodeURIComponent(claudePrompt);
+const claudeWebHref = `https://claude.ai/new?q=${encodedClaude}`;
+const claudeDesktopHref = `claude://claude.ai/new?q=${encodedClaude}`;
+---
+
+<div class="agent-cards-grid not-content">
+  <section class="agent-card" aria-labelledby="card-gemini-title">
+    <div class="agent-card-header">
+      <h3 id="card-gemini-title">Gemini App</h3>
+      <span class="agent-badge">Reusable Skill</span>
+    </div>
+    <p class="agent-card-desc">
+      Copy this prompt and paste it into Gemini App to create a <code>dual-kb-demo</code> Skill that navigates L0 &rarr; L1 &rarr; L2.
+    </p>
+    <pre class="agent-prompt-box"><code>{geminiPrompt}</code></pre>
+    <div class="agent-actions">
+      <button
+        type="button"
+        class="agent-btn agent-btn-secondary"
+        data-copy-prompt={geminiPrompt}
+        data-feedback="Copied!"
+      >
+        Copy Prompt
+      </button>
+      <a
+        href="https://gemini.google.com/app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="agent-btn agent-btn-primary"
+        data-copy-prompt={geminiPrompt}
+        data-feedback="Copied — paste in Gemini"
+      >
+        Copy &amp; Open Gemini
+      </a>
+    </div>
+    <p class="agent-feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="agent-card" aria-labelledby="card-claude-title">
+    <div class="agent-card-header">
+      <h3 id="card-claude-title">Claude</h3>
+      <span class="agent-badge">SKILL.md (.zip)</span>
+    </div>
+    <p class="agent-card-desc">
+      Launch Claude prefilled (or copy as fallback) to generate a downloadable <code>SKILL.md</code> package or use it immediately in chat.
+    </p>
+    <pre class="agent-prompt-box"><code>{claudePrompt}</code></pre>
+    <div class="agent-actions">
+      <button
+        type="button"
+        class="agent-btn agent-btn-secondary"
+        data-copy-prompt={claudePrompt}
+        data-feedback="Copied!"
+      >
+        Copy Prompt
+      </button>
+      <a
+        href={claudeWebHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="agent-btn agent-btn-primary"
+        data-copy-prompt={claudePrompt}
+        data-feedback="Copied fallback — opening Claude Web"
+      >
+        Open in Claude Web
+      </a>
+      <a
+        href={claudeDesktopHref}
+        class="agent-btn agent-btn-secondary"
+        data-copy-prompt={claudePrompt}
+        data-feedback="Copied fallback — opening Claude Desktop"
+      >
+        Open in Claude Desktop
+      </a>
+    </div>
+    <p class="agent-feedback" aria-live="polite"></p>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('[data-copy-prompt]').forEach((el) => {
+    el.addEventListener('click', async () => {
+      const text = el.getAttribute('data-copy-prompt') || '';
+      const msg = el.getAttribute('data-feedback') || 'Copied!';
+      const card = el.closest('.agent-card');
+      const feedbackEl = card?.querySelector('.agent-feedback');
+      try {
+        await navigator.clipboard.writeText(text);
+        if (feedbackEl) {
+          feedbackEl.textContent = msg;
+          setTimeout(() => {
+            if (feedbackEl.textContent === msg) feedbackEl.textContent = '';
+          }, 3000);
+        }
+      } catch {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Clipboard blocked — please copy manually from the box above.';
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .agent-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .agent-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-nav);
+  }
+
+  .agent-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .agent-card-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--sl-color-white);
+  }
+
+  .agent-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-accent);
+    color: var(--sl-color-accent-high);
+    background: var(--sl-color-accent-low);
+  }
+
+  .agent-card-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.45;
+  }
+
+  .agent-prompt-box {
+    margin: 0;
+    padding: 0.85rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-1);
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 13rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .agent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .agent-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .agent-btn:hover {
+    opacity: 0.9;
+  }
+
+  .agent-btn-primary {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+  }
+
+  .agent-btn-secondary {
+    background: transparent;
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .agent-feedback {
+    margin: 0;
+    min-height: 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sl-color-accent-high);
+  }
+</style>

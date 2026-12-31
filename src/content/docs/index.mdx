@@ -13,6 +13,14 @@ hero:
       variant: minimal
 ---
 
+import AgentPromptCards from '../../components/AgentPromptCards.astro';
+
+## Connect Your AI Agent (Create a Skill)
+
+Teach **Gemini** or **Claude** to navigate this knowledge base progressively (`llms.txt` &rarr; `overview.md` / facet indexes &rarr; raw `.md` docs) with zero vector database.
+
+<AgentPromptCards />
+
 ## Two Consumers, Zero Vector Database
 
 - **Human Readers:** Use the search bar above (powered by **Pagefind** sharded WASM) and filter by **Tag** or **Audience** checkboxes.
